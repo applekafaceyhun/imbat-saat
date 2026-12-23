@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vf5M9TkBLJtdYwesuyTROOdodxs/4fPhjHp4pkWfNUo='; style-src 'sha256-86bClnklp8QUhcR3TXbuOzWNFWwMrpAyPbEb4KjUotA='; media-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4RZ/01op7lux2eiqZ1fHqaUIT9+k18SD/74cPrdJz1U='; style-src 'sha256-K+HKce2FquWh/Y7KjOihZPJT90V3mpZcDsDh67QyXfw='; media-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="disabled-adaptations" content="watch">
@@ -18,7 +18,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:.16rem solid var(--ink);background:var(--paper);border-radius:.55rem;box-shadow:0 .16rem 0 var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 button:active{transform:translateY(.12rem);box-shadow:none}
 button:focus-visible{outline:.16rem solid var(--sun)}
-.hide{display:none!important}#g{pointer-events:none}
+.hide{display:none!important}#g{pointer-events:none}#pad{position:absolute;inset:2rem 0 0;display:flex}#pad button{flex:1;pointer-events:auto;background:none;border:0;border-radius:0;box-shadow:none;transform:none;opacity:1}#pad button:active{background:rgba(255,255,255,.12)}
+#dbg{background:#170c1c;color:#fff;justify-content:flex-start;align-items:stretch;gap:.25rem;padding:.6rem .9rem .5rem;text-align:left}#cfg .row button{padding:0 .65rem;font-size:1rem}#cfg #b4{background:var(--paper);color:var(--ink)}
+#dbg pre{font:800 .76rem/1.26 ui-rounded,system-ui,-apple-system,sans-serif;white-space:pre-wrap;flex:1}#dbg button{min-height:2rem;align-self:center}
 #t{position:absolute;left:1.5rem;right:1.5rem;top:1.42rem;height:.42rem;border:.1rem solid var(--ink);background:var(--paper);border-radius:.3rem;overflow:hidden}
 #t i{display:block;height:100%;background:var(--teal);transform-origin:left}
 #t.low i{background:var(--red)}
@@ -31,7 +33,7 @@ button:focus-visible{outline:.16rem solid var(--sun)}
 .p p{font-size:.88rem;line-height:1.18;background:var(--paper);border:.13rem solid var(--ink);border-radius:.4rem;padding:.25rem .5rem}
 .p button{background:var(--teal);color:#fff;font-size:1.2rem;min-height:2.5rem;padding:0 1.3rem}
 #b2{padding:0 .8rem!important}.row{display:flex;gap:.5rem;justify-content:center}.p .set{padding:0 .55rem;background:var(--paper);color:var(--ink)}.set svg{width:1.4rem;height:1.4rem;display:block}
-#cfg{background:rgba(23,12,28,.55);gap:.4rem}#cfg div{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;width:100%}#cfg div button{background:var(--paper);color:var(--ink);font-size:.98rem;line-height:1.05;padding:.2rem;min-height:2.9rem}#cfg small{display:block;font-size:.72rem;opacity:.75}#cfg div button.off{opacity:.55}
+#cfg{background:rgba(23,12,28,.55);gap:.4rem}#cfg div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;width:100%}#cfg div:first-child button{background:var(--paper);color:var(--ink);font-size:.98rem;line-height:1.05;padding:.2rem;min-height:2.9rem}#cfg small{display:block;font-size:.72rem;opacity:.75}#cfg div:first-child button.off{opacity:.55}
 
 #start{justify-content:space-between;padding:.6rem .7rem .7rem}#start h1{font-size:2.1rem}#start p{font-size:.84rem}
 </style>
@@ -39,10 +41,11 @@ button:focus-visible{outline:.16rem solid var(--sun)}
 <body>
 <main id="s">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
-<div id="g" class="hide"><div id="h"><span id="l" role="img" aria-label="3 can"></span><span id="p">0</span></div><div id="t"><i></i></div><div id="q"></div></div>
+<div id="g" class="hide"><div id="h"><span id="l" role="img" aria-label="3 can"></span><span id="p">0</span></div><div id="t"><i></i></div><div id="q"></div><div id="pad"><button tabindex="-1" aria-label="Sola uç"></button><button tabindex="-1" aria-label="Ortaya uç"></button><button tabindex="-1" aria-label="Sağa uç"></button></div></div>
 <div id="start" class="p"><h1>İMBAT</h1><p id="hp">Dokun, uç! Altını topla, bombadan kaç.</p><div class="row"><button id="b1">Uç</button><button class="set" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 7h9M20 7h1M3 17h2M13 17h8"/><circle cx="16" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></div></div>
 <div id="end" class="p hide"><h1 id="e1"></h1><p id="e2"></p><div class="row"><button id="b2">Tekrar</button><button class="set" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 7h9M20 7h1M3 17h2M13 17h8"/><circle cx="16" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></div></div>
-<div id="cfg" class="p hide"><div><button id="s1"></button><button id="s2"></button><button id="s3"></button><button id="s4"></button></div><button id="b3">Tamam</button></div>
+<div id="cfg" class="p hide"><div><button id="s1"></button><button id="s2"></button><button id="s3"></button><button id="s4"></button></div><div class="row"><button id="b3">Tamam</button><button id="b4">Test</button></div></div>
+<div id="dbg" class="p hide"><pre id="dt"></pre><button id="b5">Kapat</button></div>
 </main>
 <script>
 (()=>{'use strict';
@@ -65,11 +68,14 @@ const row=z=>{const C=CH[S.ch],put=(l,k)=>O.push({l,z,k});
  if(Math.random()<C.b*.55)put(pick(o),'b');else if(S.ch>0&&Math.random()<.18)o.forEach(l=>put(l,'b'))};
 /* ---- ayarlar ---- */
 const CF={cr:min(screen.width,innerWidth)<330?1:0,sp:1,dr:1,sn:2};try{const o=JSON.parse(localStorage.getItem('imbat.saat.ayar'));for(const[k,m]of[['cr',1],['sp',2],['dr',1],['sn',2]])if(o&&Number.isInteger(o[k])&&o[k]>=0&&o[k]<=m)CF[k]=o[k]}catch(e){}
-const cfg=()=>{const w=(i,a,b,f)=>{const e=$(i),q=document.createElement('small');q.textContent=a;e.replaceChildren(q,b);e.classList.toggle('off',!!f)};w('s1','Teker',CF.cr?'Açık':'Kapalı');w('s2','Hız',['Yavaş','Orta','Hızlı'][CF.sp],!CF.cr);w('s3','Yön',CF.dr?'Düz':'Ters',!CF.cr);w('s4','Ses',['Kapalı','Efekt','Tam'][CF.sn]);document.documentElement.classList.toggle('cr',!!CF.cr);$('hp').textContent=CF.cr?'Tekeri çevir ya da dokun, altın topla!':'Dokun, uç! Altın topla, bombadan kaç.';center();try{localStorage.setItem('imbat.saat.ayar',JSON.stringify(CF))}catch(e){}};
+CF.small=min(screen.width,innerWidth)<330;const cfg=()=>{const w=(i,a,b,f)=>{const e=$(i),q=document.createElement('small');q.textContent=a;e.replaceChildren(q,b);e.classList.toggle('off',!!f)};w('s1','Teker',CF.cr?'Açık':'Kapalı');w('s2','Hız',['Yavaş','Orta','Hızlı'][CF.sp],!CF.cr);w('s3','Yön',CF.dr?'Düz':'Ters',!CF.cr);w('s4','Ses',['Kapalı','Efekt','Tam'][CF.sn]);document.documentElement.classList.toggle('cr',!!CF.cr);$('hp').textContent=CF.cr?'Tekeri çevir ya da dokun, altın topla!':'Dokun, uç! Altın topla, bombadan kaç.';center();try{localStorage.setItem('imbat.saat.ayar',JSON.stringify(CF))}catch(e){}};
 /* ---- saat tekeri: tarayıcı tekeri sayfa kaydırması olarak iletir, kaymayı şeride çeviririz ---- */
 let ly=0,pos=1,sT=0;const mid=()=>floor((document.documentElement.scrollHeight-innerHeight)/2);
 const center=()=>{if(!CF.cr)return;scrollTo(0,mid());ly=scrollY};
-addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;sT=performance.now();if(!CF.cr||S.st!='play'||!d)return;pos=max(-.35,min(2.35,pos+d/[64,38,20][CF.sp]*(CF.dr?1:-1)));if(abs(pos-lane)>.6){const l=max(0,min(2,Math.round(pos)));if(l!=lane){lane=l;snd('w')}}},{passive:true});
+const DG={t:0,p:0,c:0,s:0,w:0,m:0};let wq=0,sc=0;
+const turnBy=d=>{sT=performance.now();DG.m+=d;if(!CF.cr||S.st!='play')return;pos=max(-.35,min(2.35,pos+d/[64,38,20][CF.sp]*(CF.dr?1:-1)));if(abs(pos-lane)>.6){const l=max(0,min(2,Math.round(pos)));if(l!=lane){lane=l;snd('w')}}};
+const crown=()=>{const y=scrollY,d=y-ly;if(d){ly=y;wq=0;sc=1;turnBy(d)}};
+addEventListener('scroll',()=>{DG.s++;crown()},{passive:true,capture:true});addEventListener('wheel',e=>{DG.w++;if(!sc)wq+=e.deltaY},{passive:true});
 /* ---- ses: hiçbir dosya indirilmez, hepsi burada üretilir ---- */
 const SR=22050;let ac=null,mg=null,mu=null,BU={},AU={},ready=0;
 const synth=(d,f)=>{const n=floor(d*SR),a=new Float32Array(n);let ph=0;const o={ph:0};for(let i=0;i<n;i++)a[i]=f(i/SR,o);return a};
@@ -87,8 +93,10 @@ const song=()=>{const st=60/144/4,N=64,a=new Float32Array(floor(N*st*SR)),R0=[38
  for(let i=0;i<N;i++){const r=R0[floor(i/16)],b=i%16;if([0,3,6,8,11,14].includes(b))add(i,.17,t=>(sq(t*mh(r+(b==14?12:0)))*.16+tri(t*mh(r))*.24)*Math.exp(-t*7));if(b%4==0)add(i,.14,t=>sin(TAU*(48*t+7*(1-Math.exp(-t*30))))*.5*Math.exp(-t*20));if(b%8==4)add(i,.12,t=>ns()*.2*Math.exp(-t*30));if(b%2)add(i,.03,t=>ns()*.07*Math.exp(-t*110));if(b%2==0||b==13)add(i,.13,t=>sq(t*mh(r+24+AR[(b>>1)%8]))*.055*Math.exp(-t*13))}return a};
 const wav=a=>{const n=a.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,max(-1,min(1,a[i]))*32000,true);let t='';const u8=new Uint8Array(v.buffer);for(let i=0;i<u8.length;i+=4096)t+=String.fromCharCode.apply(null,u8.subarray(i,i+4096));return'data:audio/wav;base64,'+btoa(t)};
 /* ses dokunuşla açılır; ses motoru yoksa basit çalara, o da yoksa sessizliğe düşer */
-const son=()=>{if(!CF.sn)return;try{if(!ready){ready=1;const A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);const mk=a=>{const b=ac.createBuffer(1,a.length,SR);b.getChannelData(0).set(a);return b};for(const k in FX)BU[k]=mk(FX[k]());BU.song=mk(song())}else if(window.Audio)for(const k in FX)AU[k]=new Audio(wav(FX[k]()))}if(ac&&ac.state!='running')ac.resume()}catch(e){}};
-const snd=(k,rt=1)=>{if(!CF.sn)return;try{if(ac){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BU[k];s.playbackRate.value=rt;g.gain.value=.8;s.connect(g);g.connect(ac.destination);s.start()}else if(AU[k]){AU[k].currentTime=0;const p=AU[k].play();if(p)p.catch(()=>{})}}catch(e){}};
+const son=()=>{if(!CF.sn)return;try{if(!ready){ready=1;const A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);const mk=a=>{const b=ac.createBuffer(1,a.length,SR);b.getChannelData(0).set(a);return b};for(const k in FX)BU[k]=mk(FX[k]());BU.song=mk(song())}if(CF.small&&navigator.audioSession)navigator.audioSession.type='playback'}if(ac&&ac.state!='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
+ if((!ac||ready>1)&&window.Audio&&!AU.c)for(const k in FX){const a=AU[k]=new Audio(wav(FX[k]()));a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}
+ if(ac&&ready==1)setTimeout(()=>{if(ac.state!='running')ready=2},900)}catch(e){DG.e=e.name}};
+const snd=(k,rt=1)=>{if(!CF.sn)return;try{if(ac&&(ac.state=='running'||!AU[k])){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BU[k];s.playbackRate.value=rt;g.gain.value=.8;s.connect(g);g.connect(ac.destination);s.start()}else if(AU[k]){AU[k].currentTime=0;const p=AU[k].play();if(p)p.catch(()=>{})}}catch(e){}};
 const music=()=>{if(!ac)return;const on=CF.sn==2&&S.st=='play';if(on&&!mu){mu=ac.createBufferSource();mu.buffer=BU.song;mu.loop=true;mu.connect(mg);mu.start()}if(mu){mu.playbackRate.value=[1,1.08,1.18][S.ch]+S.bo*.06;mg.gain.setTargetAtTime(on?.42:0,ac.currentTime,.08);if(!on&&S.st=='end'){try{mu.stop()}catch(e){}mu=null}}};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():CF.sn&&ac.resume()});
 const pop=(t,c,d)=>{fx={t,c,d,l:d}};const say=(t,d=2.2)=>{$('q').textContent=t;cap=d};
@@ -109,6 +117,12 @@ for(const[i,k,m]of[['s1','cr',2],['s2','sp',3],['s3','dr',2],['s4','sn',3]])$(i)
 $('b3').addEventListener('click',e=>{e.stopPropagation();$('cfg').classList.add('hide');from.classList.remove('hide')});
 $('b1').addEventListener('click',e=>{e.stopPropagation();start()});$('b2').addEventListener('click',e=>{e.stopPropagation();start()});
 addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(lane-1);if(e.key=='ArrowRight')go(lane+1)});
+for(const[k,v]of[['touchstart','t'],['pointerdown','p'],['click','c']])addEventListener(k,()=>DG[v]++,{capture:true,passive:true});
+[...$('pad').children].forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+$('b4').addEventListener('click',e=>{e.stopPropagation();for(const k in DG)if(k!='e')DG[k]=0;$('cfg').classList.add('hide');$('dbg').classList.remove('hide');son();snd('g')});
+$('b5').addEventListener('click',e=>{e.stopPropagation();$('dbg').classList.add('hide');$('cfg').classList.remove('hide')});
+$('dbg').addEventListener('click',()=>{son();snd('g')});
+const dbg=()=>{if($('dbg').classList.contains('hide'))return;$('dt').textContent='Çevir ve dokun:\nTEKER '+Math.round(DG.m)+' (k'+DG.s+' w'+DG.w+')'+(CF.cr?'':' kapalı')+'\nDOKUNMA t'+DG.t+' p'+DG.p+' c'+DG.c+'\nSES '+(ac?'motor '+ac.state:'motor yok')+(window.Audio&&document.createElement('audio').canPlayType?', çalar var':', çalar yok')+(DG.e?' '+DG.e:'')+'\nEKRAN '+innerWidth+'×'+innerHeight+' s'+screen.width+' y'+Math.round(scrollY)};
 const upd=dt=>{T+=dt;const v=S.st=='play'?vel():2.5;tun+=dt*v*.22;if(!calm)turn+=dt*[.1,-.16,.24][S.ch];hero.k=max(0,hero.k-dt*4);shake=max(0,shake-dt*2.5);if(fx&&(fx.l-=dt)<=0)fx=null;if(cap>0&&(cap-=dt)<=0)$('q').textContent='';
  hero.x+=((lane-1)*LX-hero.x)*(1-Math.exp(-19*dt));
  if(S.st=='win'||S.st=='lose'){if((S.w+=dt)>1.3)fin();return}if(S.st!='play')return;
@@ -144,7 +158,7 @@ const draw=()=>{const sh=calm?0:shake*u*.35;x.setTransform(D,0,0,D,sin(T*70)*sh*
  else if(S.st=='title')man(cx,H*.42+sin(T*2)*u*.12,u*1.05);
  if(fx&&fx.d<.5){const k=1-fx.l/fx.d;txt(fx.t,cx+hero.x*u*.8,by-(1.7+k)*u,1.15,fx.c,-.08)}else if(fx){const k=1-fx.l/fx.d,s=k<.15?.4+k*5:1.1,fy=cy;x.save();x.translate(cx,fy);x.rotate(-.08);x.scale(s,s);x.beginPath();for(let i=0;i<24;i++){const a=i/24*TAU,q=(i%2?2.2:3.1)*u;x.lineTo(cos(a)*q*1.45,sin(a)*q*.72)}x.closePath();x.lineJoin='round';x.lineWidth=.35*u;x.strokeStyle=INK;x.stroke();x.fillStyle=PAP;x.fill();x.restore();txt(fx.t,cx,fy,min(2.1,9.5/fx.t.length)*min(1,s),fx.c,-.08)}};
 let lt=0,hold=0;const bar=$('t').firstChild;
-const frame=t=>{requestAnimationFrame(frame);const dt=min((t-lt)/1000||0,.06);lt=t;if(hold||document.hidden)return;upd(dt);draw();music();if(CF.cr&&t-sT>350&&abs(scrollY-mid())>60||CF.cr&&abs(scrollY-mid())>mid()*.7)center();if(S.st=='play'){bar.style.transform='scaleX('+max(0,S.t/20)+')';$('t').classList.toggle('low',S.t<6)}};
+const frame=t=>{requestAnimationFrame(frame);const dt=min((t-lt)/1000||0,.06);lt=t;if(hold||document.hidden)return;upd(dt);draw();music();dbg();if(CF.cr){crown();if(wq&&performance.now()-sT>120){turnBy(wq);wq=0}}if(CF.cr&&t-sT>350&&abs(scrollY-mid())>60||CF.cr&&abs(scrollY-mid())>mid()*.7)center();if(S.st=='play'){bar.style.transform='scaleX('+max(0,S.t/20)+')';$('t').classList.toggle('low',S.t<6)}};
 if(location.protocol=='file:')window.saat={CF,FX,song,snd,get ac(){return ac},get mu(){return mu},S,go,upd,draw,vel,start,hero,get O(){return O},get lane(){return lane},hold(v){hold=v}};
 cfg();requestAnimationFrame(frame)})();
 </script>
