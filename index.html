@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yverp8QGQxNip/YK37cFfKE5MR0iTXesaG8OLMgkw0s='; style-src 'sha256-tTGeQEviPnkTYvfIFUyY5Au+PFAImuQWKY+Ji7cssWU='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="disabled-adaptations" content="watch">
 <title>İmbat Saat</title>
@@ -15,7 +17,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:.16rem solid var(--ink);background:var(--paper);border-radius:.55rem;box-shadow:0 .16rem 0 var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 button:active{transform:translateY(.12rem);box-shadow:none}
 button:focus-visible{outline:.16rem solid var(--sun)}
-.hide{display:none!important}
+.hide{display:none!important}#g{pointer-events:none}
 #t{position:absolute;left:1.5rem;right:1.5rem;top:1.42rem;height:.42rem;border:.1rem solid var(--ink);background:var(--paper);border-radius:.3rem;overflow:hidden}
 #t i{display:block;height:100%;background:var(--teal);transform-origin:left}
 #t.low i{background:var(--red)}
@@ -33,7 +35,7 @@ button:focus-visible{outline:.16rem solid var(--sun)}
 <body>
 <main id="s">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
-<div id="g" class="hide" style="pointer-events:none"><div id="h"><span id="l" role="img" aria-label="3 can"></span><span id="p">0</span></div><div id="t"><i></i></div><div id="q"></div></div>
+<div id="g" class="hide"><div id="h"><span id="l" role="img" aria-label="3 can"></span><span id="p">0</span></div><div id="t"><i></i></div><div id="q"></div></div>
 <div id="start" class="p"><h1>İMBAT</h1><p>Dokun, uç! Altını topla, bombadan kaç.</p><button id="b1">Uç</button></div>
 <div id="end" class="p hide"><h1 id="e1"></h1><p id="e2"></p><button id="b2">Tekrar</button></div>
 </main>
@@ -49,7 +51,7 @@ const F=(k,s)=>{x.font=(k||'900')+' '+s*u+'px ui-rounded,"SF Compact Rounded",sy
 /* bölüm: altın hedefi, hız, en yüksek hız, bomba sıklığı */
 const CH=[{n:30,v:6,m:8.6,b:.42},{n:45,v:7.4,m:10.2,b:.62},{n:60,v:8.6,m:11.8,b:.78}],GAP=2.9,FAR=11,LX=2.95;
 const S={st:'title',ch:0,g:0,all:0,lives:3,score:0,cmb:0,t:20,bo:0,inv:0,w:0};let O=[],lane=1,plan=1,left=5,next=0,T=0,tun=0,turn=0,fx=null,cap=0,shake=0,hi=0;const hero={x:0,y:0,k:0};
-try{hi=+localStorage.getItem('imbat.saat2')||0}catch(e){}
+try{hi=+localStorage.getItem('imbat.saat2');if(!(hi>0&&hi<1e7))hi=0}catch(e){}
 /* her sırada en az bir güvenli yol var: altın hep güvenli yolun üstünde */
 const row=z=>{const C=CH[S.ch],put=(l,k)=>O.push({l,z,k});
  if(left<=0){const o=[0,1,2].filter(l=>l!==plan),n=pick(o);if(Math.random()<C.b+.15)put(plan,'b');if(S.ch>0&&Math.random()<.4){const q=3-plan-n;if(!O.some(e=>e.z==z&&e.l==q))put(q,'b')}plan=n;left=3+R(4-min(2,S.ch));put(plan,'c');return}
@@ -57,7 +59,7 @@ const row=z=>{const C=CH[S.ch],put=(l,k)=>O.push({l,z,k});
  if(S.ch>1&&plan!=1&&Math.random()<.16){O.push({l:plan==0?1.5:.5,z,k:'w'});return}
  if(Math.random()<C.b*.55)put(pick(o),'b');else if(S.ch>0&&Math.random()<.18)o.forEach(l=>put(l,'b'))};
 const pop=(t,c,d)=>{fx={t,c,d,l:d}};const say=(t,d=2.2)=>{$('q').textContent=t;cap=d};
-const hud=()=>{$('l').innerHTML='♥'.repeat(max(0,S.lives))+'<u>'+'♥'.repeat(3-max(0,S.lives))+'</u>';$('l').setAttribute('aria-label',S.lives+' can');$('p').textContent=S.g+'/'+CH[S.ch].n};
+const hud=()=>{{const n=max(0,S.lives),d=document.createElement('u');d.textContent='♥'.repeat(3-n);$('l').replaceChildren('♥'.repeat(n),d)}$('l').setAttribute('aria-label',S.lives+' can');$('p').textContent=S.g+'/'+CH[S.ch].n};
 const start=()=>{Object.assign(S,{st:'play',ch:0,g:0,all:0,lives:3,score:0,cmb:0,t:20,bo:0,inv:1,w:0});O=[];lane=plan=1;left=5;next=FAR-3;fx=null;$('start').classList.add('hide');$('end').classList.add('hide');$('g').classList.remove('hide');say('Altını topla!');hud()};
 const over=w=>{S.st=w?'win':'lose';S.w=0;fx=null;pop(w?'DONG!':'BİTTİ!',w?'#ffd21f':'#ff5a74',1.3);O=[]};
 const fin=()=>{const w=S.st=='win',nb=S.score>hi;if(nb){hi=S.score;try{localStorage.setItem('imbat.saat2',hi)}catch(e){}}S.st='end';$('g').classList.add('hide');$('end').classList.remove('hide');$('e1').textContent=w?'KAZANDIN!':'BİTTİ!';$('e1').style.fontSize=w?'1.6rem':'';$('e2').textContent=S.all+' altın, '+S.score.toLocaleString('tr-TR')+' puan. '+(nb?'Yeni rekor!':'Rekor '+hi.toLocaleString('tr-TR'))};
@@ -107,7 +109,7 @@ const draw=()=>{const sh=calm?0:shake*u*.35;x.setTransform(D,0,0,D,sin(T*70)*sh*
  if(fx&&fx.d<.5){const k=1-fx.l/fx.d;txt(fx.t,cx+hero.x*u*.8,by-(1.7+k)*u,1.15,fx.c,-.08)}else if(fx){const k=1-fx.l/fx.d,s=k<.15?.4+k*5:1.1,fy=cy;x.save();x.translate(cx,fy);x.rotate(-.08);x.scale(s,s);x.beginPath();for(let i=0;i<24;i++){const a=i/24*TAU,q=(i%2?2.2:3.1)*u;x.lineTo(cos(a)*q*1.45,sin(a)*q*.72)}x.closePath();x.lineJoin='round';x.lineWidth=.35*u;x.strokeStyle=INK;x.stroke();x.fillStyle=PAP;x.fill();x.restore();txt(fx.t,cx,fy,min(2.1,9.5/fx.t.length)*min(1,s),fx.c,-.08)}};
 let lt=0,hold=0;const bar=$('t').firstChild;
 const frame=t=>{requestAnimationFrame(frame);const dt=min((t-lt)/1000||0,.06);lt=t;if(hold||document.hidden)return;upd(dt);draw();if(S.st=='play'){bar.style.transform='scaleX('+max(0,S.t/20)+')';$('t').classList.toggle('low',S.t<6)}};
-window.saat={S,go,upd,draw,vel,start,hero,get O(){return O},get lane(){return lane},hold(v){hold=v}};
+if(location.protocol=='file:')window.saat={S,go,upd,draw,vel,start,hero,get O(){return O},get lane(){return lane},hold(v){hold=v}};
 requestAnimationFrame(frame)})();
 </script>
 </body>
